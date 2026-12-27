@@ -1,6 +1,7 @@
 .DS_Store
 
-# 僅推送轉換後的 .html，排除晨興聖言 .md 原稿（保留根目錄 README.md 與 .agents/）
+# 僅推送轉換後的 .html，排除晨興聖言 .md 原稿（保留根目錄說明檔與 .agents/）
 *.md
 !/README.md
+!/nojekyll.md
 !.agents/**/*.md
