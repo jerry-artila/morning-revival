@@ -244,3 +244,11 @@ main.md-content nav.quick-nav a:focus-visible {
 main.md-content nav.quick-nav a:active {
   transform: translateY(0);
 }
+
+/* 綱目頁來源標註（較小字級＋次要文字色） */
+main.md-content .source-meta {
+  font-size: 0.72em;
+  line-height: 1.6;
+  color: var(--color-muted);
+  margin: 0.5rem 0 1.25rem;
+}

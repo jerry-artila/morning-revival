@@ -92,8 +92,10 @@ Apply these rules across `index.md`, `綱目.md`, and `週一.md`～`週六.md`:
 
   ## <週次與篇題>
 
-  **綱目來源**：[新北市召會 淡水會所 晨興聖言](<source_url>)  
-  **經文與註解來源**：[恢復本聖經 經文與註解](https://www.recoveryversion.com.tw/)
+  <p class="source-meta">
+    綱目來源：<a href="<source_url>">新北市召會 淡水會所</a><br>
+    經文來源：<a href="https://www.recoveryversion.com.tw/">恢復本聖經</a>
+  </p>
 
   ---
   ```
