@@ -695,7 +695,7 @@ img {
 
 :root {
   --font-body: "LXGW WenKai TC", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
-  --font-size-base: 20px;
+  --font-size-base: 24px;
   --font-weight-body: 400;
   --letter-spacing: 0em;
   --line-height: 1.50;
@@ -762,6 +762,12 @@ html[data-theme="dark"] {
   --quote-text: #e2e8f0;
 }
 /* md2html:studio:end */
+
+/* 行內 `...` / ```...``` 沿用正文字型，不影響多行程式碼區塊 */
+:not(pre) > code {
+  font-family: var(--font-body);
+  font-size: 1em;
+}
   </style>
 </head>
 <body>
