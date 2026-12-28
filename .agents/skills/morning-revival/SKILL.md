@@ -4,16 +4,16 @@ description: >-
   Extract weekly Morning Revival (晨興聖言) content from the source webpage listed
   in README.md (新北市召會淡水會所晨興聖言), retrieve verbatim Traditional Chinese
   Recovery Version Bible (聖經恢復本) verses and footnotes strictly from
-  https://www.recoveryversion.com.tw/, and generate Markdown files under
-  <特會主題>/W<NN>/ (index.md, 綱目.md, and 週一.md～週六.md) with
-  default-collapsed <details> scripture blocks and no YAML frontmatter. Use
-  whenever the user asks to generate, update, or verify weekly Morning Revival
-  Markdown files in this project.
+  https://www.recoveryversion.com.tw/, and generate weekly files under
+  <特會主題>/W<NN>/ (.md2html.nav.json, index.md, 綱目.md, and 週一.md～週六.md)
+  with default-collapsed <details> scripture blocks and no YAML frontmatter.
+  Use whenever the user asks to generate, update, or verify weekly Morning
+  Revival files in this project.
 ---
 
 # Morning Revival Markdown Generator (`morning-revival`)
 
-Generate verified Traditional Chinese Recovery Version (`聖經恢復本`) Morning Revival Markdown files (`index.md`, `綱目.md`, and `週一.md`～`週六.md`) with default-collapsed `<details>` scripture blocks for this project.
+Generate verified Traditional Chinese Recovery Version (`聖經恢復本`) Morning Revival files (`.md2html.nav.json`, `index.md`, `綱目.md`, and `週一.md`～`週六.md`) with default-collapsed `<details>` scripture blocks for this project.
 
 ## Fixed Source Rules
 
@@ -23,7 +23,7 @@ Generate verified Traditional Chinese Recovery Version (`聖經恢復本`) Morni
    - Use **ONLY** `[恢復本聖經 經文與註解](https://www.recoveryversion.com.tw/)` for **both** Bible verses and footnotes.
    - Never rely on memory, web-search summaries, CUV (`和合本`), or secondary Bible sites.
 3. **Project Scope**:
-   - Generate `.md` files **only** — do **not** add YAML frontmatter, and do **not** convert to HTML or generate cross-week/root indexes unless the user explicitly asks.
+   - Generate weekly `.md` files and `.md2html.nav.json` only — do **not** add YAML frontmatter, and do **not** convert to HTML or generate cross-week/root indexes unless the user explicitly asks.
 
 ## Directory & Filename Rules
 
@@ -31,7 +31,7 @@ Place each week's files directly under `<特會主題>/W<NN>/`:
 
 ```text
 <特會主題>/
-  W01/
+  W<NN>/
     .md2html.nav.json
     index.md
     綱目.md
@@ -41,8 +41,6 @@ Place each week's files directly under `<特會主題>/W<NN>/`:
     週四.md
     週五.md
     週六.md
-  W02/
-    ...
 ```
 
 - **`<特會主題>`**: Extract the theme name inside `『...』` (or `「...」`) from the conference title, without year or event prefix (e.g., `二○二六年、感恩節國際相調特會『雅歌中所描繪的得勝生活』` → `雅歌中所描繪的得勝生活`).
@@ -80,7 +78,9 @@ Apply these rules across `index.md`, `綱目.md`, and `週一.md`～`週六.md`:
 
     </details>
     ```
-  - Summarize the verses concisely in `<summary>` (`經文：...`, or `經文與註解：...` when footnotes are included), compacting consecutive ranges (e.g., `歌二11～13`) and appending `（共 N 節）` when a block has 4 or more entries.
+  - Summarize the verses concisely in `<summary>` (`經文：...`, or `經文與註解：...` when footnotes are included):
+    - Compact genuinely consecutive ranges (e.g., `歌二11～13`; merge across chapters like `歌二8～三5` **only** when the first chapter reaches its final verse and continues directly at verse 1 of the next chapter — keep non-consecutive chapters separated with `、`, e.g., `詩九十1、九一1`).
+    - Append `（共 N 節）` when a block has 4 or more entries.
 
 ## Output Format Specifications
 
@@ -99,7 +99,7 @@ Apply these rules across `index.md`, `綱目.md`, and `週一.md`～`週六.md`:
   ```
 - **Content Scope**:
   - Include `讀經` and the continuous weekly outline (`壹`、`貳`、`叁`…).
-  - Remove all `【週一】`～`【週六】` weekday dividers (note: Wix HTML often includes spaces/non-breaking spaces inside brackets, e.g., `【週\u00a0 一】`).
+  - Remove all `【週一】`～`【週六】` weekday dividers (Wix HTML may include spaces/non-breaking spaces inside brackets, e.g., `【週\u00a0 一】`).
   - **Exclude** `晨興餧養` and `信息選讀`.
 - **Heading & Point Hierarchy**:
   - `### 讀經：...`
@@ -124,15 +124,14 @@ Apply these rules across `index.md`, `綱目.md`, and `週一.md`～`週六.md`:
   - Clean stray spaces around `—` and trailing `\u00a0` in `<篇題>`.
 - **Content Scope**:
   - Include **ONLY** `晨興餧養` and `信息選讀` for that weekday.
-  - **Exclude** the weekly outline.
-  - Do **not** place a `---` horizontal rule between `晨興餧養` and `信息選讀`.
+  - **Exclude** the weekly outline, and do **not** place a `---` horizontal rule between `晨興餧養` and `信息選讀`.
 - **Section 1: `## 晨興餧養`**:
-  1. **Opening Key Verses (always visible, NOT collapsed)**: Present the opening scripture verses as a bare `>` blockquote (no `<details>`) using verbatim text from `recoveryversion.com.tw` (expanding ranges such as `歌二10~13` into individual verses `**歌二10**`, `**歌二11**`, …).
-  2. **Exposition Paragraphs**: Preserve the commentary paragraph(s) verbatim (removing stray `\u00a0` blank lines).
-  3. **Cited Scriptures in Commentary (default-collapsed `<details>`)**: If a commentary paragraph cites any **additional** verses or footnotes not already shown in the opening key verses block (e.g., `（參瑪三16）`), place them immediately below that paragraph in a default-collapsed `<details>` block wrapping a `>` blockquote. (Do not repeat verses already displayed in the opening key verses block directly above.)
+  1. **Opening Key Verses (always visible, bare `>` blockquote)**: Present the opening scripture verses verbatim from `recoveryversion.com.tw` (expanding ranges such as `歌二10~13` into individual verses `**歌二10**`, `**歌二11**`, …).
+  2. **Exposition Paragraphs**: Preserve commentary paragraph(s) verbatim (removing stray `\u00a0` blank lines).
+  3. **Cited Scriptures in Commentary (default-collapsed `<details>`)**: If a commentary paragraph cites any **additional** verses or footnotes not already shown in the opening key verses block (e.g., `（參瑪三16）`), place them immediately below that paragraph in a default-collapsed `<details>` block.
 - **Section 2: `## 信息選讀`**:
   1. **Body Paragraphs**: Preserve each paragraph verbatim.
-  2. **Cited Scriptures per Paragraph (default-collapsed `<details>`)**: Immediately below every paragraph that cites any scripture reference or footnote — including prose citations (e.g., `雅歌二章八節至三章五節`), bracketed citations (`〔詩四五1〕`, `〔二14〕`), parenthetical citations (`（來十二2）`, `（加二20）`, `（腓三10）`), and `參...` cross-references — list those verbatim verses/footnotes in a default-collapsed `<details>` block wrapping a `>` blockquote (deduplicating repeated mentions of the same verse within the same paragraph).
+  2. **Cited Scriptures per Paragraph (default-collapsed `<details>`)**: Immediately below every paragraph that cites any scripture reference or footnote — including prose citations (e.g., `雅歌二章八節至三章五節`), bracketed citations (`〔詩四五1〕`, `〔二14〕`), parenthetical citations (`（來十二2）`, `（加二20）`, `（腓三10）`), and `參...` cross-references — list those verbatim verses/footnotes in a default-collapsed `<details>` block (deduplicating repeated mentions of the same verse within the same paragraph).
   3. **Trailing Reference Line (`--參讀：...`)**: Detach `--參讀：...` from the end of the final paragraph and place it at the bottom of the document after a `---` divider:
      ```markdown
      ---
@@ -147,7 +146,7 @@ Apply these rules across `index.md`, `綱目.md`, and `週一.md`～`週六.md`:
   # <週次>
   主題：```<篇題>```
   ````
-- **Quick-Jump Button Group**: Immediately below the header, include a `<nav class="quick-nav">` grid linking directly to `綱目.html` and `週一.html`～`週六.html` (do **not** duplicate a `## [綱目](綱目.html)` heading below it):
+- **Quick-Jump Button Group**: Immediately below the header, include a `<nav class="quick-nav">` grid linking to `綱目.html` and `週一.html`～`週六.html`:
   ```html
   <nav class="quick-nav" aria-label="本週快速導覽">
     <a class="quick-nav-outline" href="綱目.html">綱目</a>
@@ -159,13 +158,13 @@ Apply these rules across `index.md`, `綱目.md`, and `週一.md`～`週六.md`:
     <a href="週六.html">週六</a>
   </nav>
   ```
-- **Daily Opening Key Verses (`週一` ～ `週六`, always visible, NOT collapsed)**:
-  - For each weekday (`週一` through `週六`), add an H2 heading linking to the corresponding relative `.html` file: `## [週一](週一.html)`, `## [週二](週二.html)`, …, `## [週六](週六.html)`.
-  - Directly below each weekday heading, include **ONLY** the opening key verses of that day's `晨興餧養` section in a bare `>` blockquote (identical to the opening blockquote in `週一.md`～`週六.md`; exclude commentary paragraphs, additional commentary citations, and `信息選讀`).
+- **Daily Opening Key Verses (`週一` ～ `週六`, always visible, bare `>` blockquotes)**:
+  - Directly below `<nav class="quick-nav">`, add `## [週一](週一.html)` through `## [週六](週六.html)`.
+  - Directly below each weekday heading, include **ONLY** the opening key verses of that day's `晨興餧養` section in a bare `>` blockquote (identical to the opening blockquote in `週一.md`～`週六.md`).
 
 ### D. `.md2html.nav.json` (Shared Weekly Hamburger Drawer)
 
-Write a `.md2html.nav.json` file inside `<特會主題>/W<NN>/` so `md2html` renders the exact same weekly cross-page navigation drawer (with automatic active-page highlight) across all 8 HTML files in that week:
+Write `.md2html.nav.json` inside `<特會主題>/W<NN>/` so `md2html` renders the same cross-page weekly drawer (with automatic active-page highlight) across all 8 HTML files in that week:
 
 ```json
 {
@@ -192,12 +191,11 @@ Read `README.md` in the workspace root to confirm the source webpage URL and out
 Use a `browser` subagent (`Model: "flash"`) to navigate directly to the source URL:
 - Stay strictly on that exact URL (do not follow navigation links).
 - Scroll so Wix `<main>` content is fully rendered, then extract the complete `<main>` text verbatim — both the outline half (`【週一】`～`【週六】`) and all 6 daily reading sections (`第X週 • 週一`～`第X週 • 週六`, each with `晨興餧養` and `信息選讀`).
-- Because full weekly text can exceed a single browser step's return size, return it in clean chunks (e.g., outline first, then 週一–週三, then 週四–週六, keeping each chunk under ~8 KB) so nothing is truncated.
-- Preserve ordered list (`<ol><li>`) numbering in the outline so continuous numbering across days is not lost.
+- Return text in clean chunks (keeping each chunk under ~8 KB) so nothing is truncated, and preserve ordered list (`<ol><li>`) numbering in the outline.
 
 ### 3. Determine Output Directory & Check Existing Files
 Parse `<特會主題>` and `W<NN>` from the extracted conference and week titles.
-- Check whether `<特會主題>/W<NN>/` already exists. If the webpage has not updated to a new week yet (same week already exists locally) and the user did not ask to overwrite or regenerate missing files, pause and inform the user before overwriting existing files.
+- Check whether `<特會主題>/W<NN>/` already exists. If the webpage has not updated to a new week yet and the user did not ask to overwrite or regenerate missing files, pause and inform the user before overwriting existing files.
 
 ### 4. Inventory All References & Resolve Abbreviations
 Collect every unique `(book, chapter, verse)` and `(book, chapter, verse, note_num)` needed across `綱目.md` and `週一.md`～`週六.md`. Carefully resolve contextual/abbreviated references:
@@ -219,9 +217,9 @@ Write all 8 Markdown files (`index.md`, `綱目.md`, and `週一.md`～`週六.m
 
 ### 7. Validate Output
 Run a verification check before reporting completion:
-1. Confirm all 8 target `.md` files and `.md2html.nav.json` exist under `<特會主題>/W<NN>/` and none of the `.md` files start with `---` YAML frontmatter.
-2. In `綱目.md`: confirm no `【週一】`～`【週六】` dividers, `晨興餧養`, or `信息選讀` remain; confirm every outline point and every verse in long ranges is present inside a default-collapsed `<details>` block (with blank lines around inner `>` blockquotes).
-3. In `週一.md`～`週六.md`: confirm each file starts with `# <週次> <星期>` + ````主題：```<篇題>``` ````, contains only `## 晨興餧養` and `## 信息選讀` (plus optional trailing `---` and `**參讀**：...`), keeps the opening `晨興餧養` key verses unwrapped as a bare `>` blockquote, and wraps all additional commentary/reading cited scriptures in default-collapsed `<details>` blocks.
-4. In `index.md`: confirm it starts with `# <週次>` + ````主題：```<篇題>``` ````, has the `<nav class="quick-nav">` button group linking to `綱目.html` and `週一.html`～`週六.html` (without a duplicate `## [綱目](綱目.html)` heading), and includes only each day's opening `晨興餧養` key verses under `## [週一](週一.html)`～`## [週六](週六.html)` as bare `>` blockquotes.
+1. Confirm all 8 `.md` files and `.md2html.nav.json` exist under `<特會主題>/W<NN>/` and none of the `.md` files start with `---` YAML frontmatter.
+2. In `綱目.md`: confirm no `【週一】`～`【週六】` dividers, `晨興餧養`, or `信息選讀` remain; confirm every outline point and every verse in long ranges is present inside a default-collapsed `<details>` block (with blank lines around inner `>` blockquotes and accurate `<summary>` range labels).
+3. In `週一.md`～`週六.md`: confirm each file starts with `# <週次> <星期>` + ````主題：```<篇題>``` ````, contains only `## 晨興餧養` and `## 信息選讀` (plus optional trailing `---` and `**參讀**：...`), keeps the opening `晨興餧養` key verses as a bare `>` blockquote, and wraps all additional commentary/reading cited scriptures in default-collapsed `<details>` blocks.
+4. In `index.md`: confirm it starts with `# <週次>` + ````主題：```<篇題>``` ````, has the `<nav class="quick-nav">` button group linking to `綱目.html` and `週一.html`～`週六.html`, followed directly by `## [週一](週一.html)`～`## [週六](週六.html)` with only each day's opening `晨興餧養` key verses as bare `>` blockquotes.
 5. Confirm balanced quotation marks (`「」`, `『』`, `“”`) on every blockquoted verse and footnote, balanced `<details>`/`</details>` tags with proper blank lines, and no stray `\u00a0` artifacts.
 6. Report all generated file paths with clickable `file://` links.
