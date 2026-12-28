@@ -98,12 +98,12 @@ Apply these rules across `index.md`, `綱目附經文.md`, and `週一.md`～`�
 
 - **Header** (no YAML frontmatter, no conference title, no source metadata lines, no top `---`):
   ````markdown
-  # <週次>
+  # <週次> <星期>
   主題：```<篇題>```
   ````
   - Example:
     ````markdown
-    # 第二週
+    # 第二週 週一
     主題：```雅歌的第二階段—蒙呼召藉與十字架合一脫離己```
     ````
   - Clean stray spaces around `—` and trailing `\u00a0` in `<篇題>`.
@@ -111,11 +111,11 @@ Apply these rules across `index.md`, `綱目附經文.md`, and `週一.md`～`�
   - Include **ONLY** `晨興餧養` and `信息選讀` for that weekday.
   - **Exclude** the weekly outline.
   - Do **not** place a `---` horizontal rule between `晨興餧養` and `信息選讀`.
-- **Section 1: `## <星期> 晨興餧養`** (e.g., `## 週一 晨興餧養`):
+- **Section 1: `## 晨興餧養`**:
   1. **Opening Key Verses**: Present the opening scripture verses as a `>` blockquote using verbatim text from `recoveryversion.com.tw` (expanding ranges such as `歌二10~13` into individual verses `**歌二10**`, `**歌二11**`, …).
   2. **Exposition Paragraphs**: Preserve the commentary paragraph(s) verbatim (removing stray `\u00a0` blank lines).
   3. **Cited Scriptures in Commentary**: If a commentary paragraph cites any **additional** verses or footnotes not already shown in the opening key verses block (e.g., `（參瑪三16）`), place them immediately below that paragraph in a `>` blockquote. (Do not repeat a verse that is already displayed in the opening key verses block directly above.)
-- **Section 2: `## <星期> 信息選讀`** (e.g., `## 週一 信息選讀`):
+- **Section 2: `## 信息選讀`**:
   1. **Body Paragraphs**: Preserve each paragraph verbatim.
   2. **Cited Scriptures per Paragraph**: Immediately below every paragraph that cites any scripture reference or footnote — including prose citations (e.g., `雅歌二章八節至三章五節`), bracketed citations (`〔詩四五1〕`, `〔二14〕`), parenthetical citations (`（來十二2）`, `（加二20）`, `（腓三10）`), and `參...` cross-references — list those verbatim verses/footnotes in a `>` blockquote. Deduplicate repeated mentions of the same verse within the same paragraph.
   3. **Trailing Reference Line (`--參讀：...`)**: Detach `--參讀：...` from the end of the final paragraph and place it at the bottom of the document after a `---` divider:
@@ -127,7 +127,7 @@ Apply these rules across `index.md`, `綱目附經文.md`, and `週一.md`～`�
 
 ### C. `index.md` (Weekly Summary & Navigation)
 
-- **Header** (no YAML frontmatter; identical header to `週一.md`～`週六.md`):
+- **Header** (no YAML frontmatter):
   ````markdown
   # <週次>
   主題：```<篇題>```
@@ -178,7 +178,7 @@ Write all requested Markdown files (`index.md`, `綱目附經文.md`, and `週�
 Run a verification check before reporting completion:
 1. Confirm all target `.md` files exist under `<特會主題>/W<NN>/` and none start with `---` YAML frontmatter.
 2. In `綱目附經文.md`: confirm no `【週一】`～`【週六】` dividers, `晨興餧養`, or `信息選讀` remain; confirm every outline point and every verse in long ranges is present.
-3. In `週一.md`～`週六.md`: confirm each file starts with `# <週次>` + ````主題：```<篇題>``` ````, contains only `## <星期> 晨興餧養` and `## <星期> 信息選讀` (plus optional trailing `---` and `**參讀**：...`), and every cited scripture appears in a `>` blockquote.
+3. In `週一.md`～`週六.md`: confirm each file starts with `# <週次> <星期>` + ````主題：```<篇題>``` ````, contains only `## 晨興餧養` and `## 信息選讀` (plus optional trailing `---` and `**參讀**：...`), and every cited scripture appears in a `>` blockquote.
 4. In `index.md`: confirm it starts with `# <週次>` + ````主題：```<篇題>``` ````, links to `綱目附經文.html` and `週一.html`～`週六.html`, and includes only each day's opening `晨興餧養` key verses in `>` blockquotes.
 5. Confirm balanced quotation marks (`「」`, `『』`, `“”`) on every blockquoted verse and footnote, and no stray `\u00a0` artifacts.
 6. Report all generated file paths with clickable `file://` links.
