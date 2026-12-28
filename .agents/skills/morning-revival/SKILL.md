@@ -5,14 +5,15 @@ description: >-
   in README.md (新北市召會淡水會所晨興聖言), retrieve verbatim Traditional Chinese
   Recovery Version Bible (聖經恢復本) verses and footnotes strictly from
   https://www.recoveryversion.com.tw/, and generate Markdown files under
-  <特會主題>/W<NN>/ (index.md, 綱目附經文.md, and 週一.md through 週六.md) with
-  blockquoted scriptures and no YAML frontmatter. Use whenever the user asks to
-  generate, update, or verify weekly Morning Revival Markdown files in this project.
+  <特會主題>/W<NN>/ (index.md, 綱目附經文.md, and 週一.md～週六.md) with
+  default-collapsed <details> scripture blocks and no YAML frontmatter. Use
+  whenever the user asks to generate, update, or verify weekly Morning Revival
+  Markdown files in this project.
 ---
 
 # Morning Revival Markdown Generator (`morning-revival`)
 
-Generate verified Traditional Chinese Recovery Version (`聖經恢復本`) Morning Revival Markdown files (`index.md`, `綱目附經文.md`, and `週一.md`～`週六.md`) for this project.
+Generate verified Traditional Chinese Recovery Version (`聖經恢復本`) Morning Revival Markdown files (`index.md`, `綱目附經文.md`, and `週一.md`～`週六.md`) with default-collapsed `<details>` scripture blocks for this project.
 
 ## Fixed Source Rules
 
@@ -26,7 +27,7 @@ Generate verified Traditional Chinese Recovery Version (`聖經恢復本`) Morni
 
 ## Directory & Filename Rules
 
-Place each week's files under `<特會主題>/W<NN>/`:
+Place each week's files directly under `<特會主題>/W<NN>/`:
 
 ```text
 <特會主題>/
@@ -66,6 +67,19 @@ Apply these rules across `index.md`, `綱目附經文.md`, and `週一.md`～`�
   > **王上四32（參）** 他說過箴言三千句，他的詩歌有一千零五首。
   ```
 - **Boundary quotes**: Strip unmatched leading/trailing quotation marks (`“`, `”`, `『`, `』`, `「`, `」`) on standalone verses extracted from a multi-verse quotation so quotation marks are balanced on every verse.
+- **Collapsible `<details>` wrapper** (used for all cited scriptures in `綱目附經文.md`, commentary citations in `晨興餧養`, and all cited scriptures in `信息選讀`; **not** used for the opening key verses of `晨興餧養` or in `index.md`):
+  - Wrap the `>` scripture blockquote inside a default-collapsed `<details>` (no `open` attribute), leaving a blank line after `</summary>` and before `</details>` so Markdown parsers render the inner `>` block as `<blockquote>`:
+    ```markdown
+    <details>
+    <summary>經文：歌二8～三5（共 15 節）</summary>
+
+    > **歌二8** 聽阿，是我良人的聲音；看哪，他躥山越嶺而來。
+    >
+    > …
+
+    </details>
+    ```
+  - Summarize the verses concisely in `<summary>` (`經文：...`, or `經文與註解：...` when footnotes are included), compacting consecutive ranges (e.g., `歌二11～13`) and appending `（共 N 節）` when a block has 4 or more entries.
 
 ## Output Format Specifications
 
@@ -92,7 +106,7 @@ Apply these rules across `index.md`, `綱目附經文.md`, and `週一.md`～`�
   - `#### 一、...`, `#### 二、...`
   - `**1.** ...`, `**2.** ...` (preserve continuous numbering when HTML `<li>` lists continue across weekday breaks).
 - **Scriptures & Footnotes**:
-  - Place each outline item's cited verses, `參...` cross-references, and mentioned footnotes immediately below that item in a `>` blockquote.
+  - Place each outline item's (and `讀經`'s) cited verses, `參...` cross-references, and mentioned footnotes immediately below that item in a default-collapsed `<details>` block containing a `>` blockquote.
 
 ### B. `週一.md` ～ `週六.md`
 
@@ -112,12 +126,12 @@ Apply these rules across `index.md`, `綱目附經文.md`, and `週一.md`～`�
   - **Exclude** the weekly outline.
   - Do **not** place a `---` horizontal rule between `晨興餧養` and `信息選讀`.
 - **Section 1: `## 晨興餧養`**:
-  1. **Opening Key Verses**: Present the opening scripture verses as a `>` blockquote using verbatim text from `recoveryversion.com.tw` (expanding ranges such as `歌二10~13` into individual verses `**歌二10**`, `**歌二11**`, …).
+  1. **Opening Key Verses (always visible, NOT collapsed)**: Present the opening scripture verses as a bare `>` blockquote (no `<details>`) using verbatim text from `recoveryversion.com.tw` (expanding ranges such as `歌二10~13` into individual verses `**歌二10**`, `**歌二11**`, …).
   2. **Exposition Paragraphs**: Preserve the commentary paragraph(s) verbatim (removing stray `\u00a0` blank lines).
-  3. **Cited Scriptures in Commentary**: If a commentary paragraph cites any **additional** verses or footnotes not already shown in the opening key verses block (e.g., `（參瑪三16）`), place them immediately below that paragraph in a `>` blockquote. (Do not repeat a verse that is already displayed in the opening key verses block directly above.)
+  3. **Cited Scriptures in Commentary (default-collapsed `<details>`)**: If a commentary paragraph cites any **additional** verses or footnotes not already shown in the opening key verses block (e.g., `（參瑪三16）`), place them immediately below that paragraph in a default-collapsed `<details>` block wrapping a `>` blockquote. (Do not repeat verses already displayed in the opening key verses block directly above.)
 - **Section 2: `## 信息選讀`**:
   1. **Body Paragraphs**: Preserve each paragraph verbatim.
-  2. **Cited Scriptures per Paragraph**: Immediately below every paragraph that cites any scripture reference or footnote — including prose citations (e.g., `雅歌二章八節至三章五節`), bracketed citations (`〔詩四五1〕`, `〔二14〕`), parenthetical citations (`（來十二2）`, `（加二20）`, `（腓三10）`), and `參...` cross-references — list those verbatim verses/footnotes in a `>` blockquote. Deduplicate repeated mentions of the same verse within the same paragraph.
+  2. **Cited Scriptures per Paragraph (default-collapsed `<details>`)**: Immediately below every paragraph that cites any scripture reference or footnote — including prose citations (e.g., `雅歌二章八節至三章五節`), bracketed citations (`〔詩四五1〕`, `〔二14〕`), parenthetical citations (`（來十二2）`, `（加二20）`, `（腓三10）`), and `參...` cross-references — list those verbatim verses/footnotes in a default-collapsed `<details>` block wrapping a `>` blockquote (deduplicating repeated mentions of the same verse within the same paragraph).
   3. **Trailing Reference Line (`--參讀：...`)**: Detach `--參讀：...` from the end of the final paragraph and place it at the bottom of the document after a `---` divider:
      ```markdown
      ---
@@ -136,9 +150,9 @@ Apply these rules across `index.md`, `綱目附經文.md`, and `週一.md`～`�
   ```markdown
   ## [綱目附經文](綱目附經文.html)
   ```
-- **Daily Opening Key Verses (`週一` ～ `週六`)**:
+- **Daily Opening Key Verses (`週一` ～ `週六`, always visible, NOT collapsed)**:
   - For each weekday (`週一` through `週六`), add an H2 heading linking to the corresponding relative `.html` file: `## [週一](週一.html)`, `## [週二](週二.html)`, …, `## [週六](週六.html)`.
-  - Directly below each weekday heading, include **ONLY** the opening key verses of that day's `晨興餧養` section in a `>` blockquote (identical to the opening blockquote in `週一.md`～`週六.md`; exclude commentary paragraphs, additional commentary citations, and `信息選讀`).
+  - Directly below each weekday heading, include **ONLY** the opening key verses of that day's `晨興餧養` section in a bare `>` blockquote (identical to the opening blockquote in `週一.md`～`週六.md`; exclude commentary paragraphs, additional commentary citations, and `信息選讀`).
 
 ## Step-by-Step Procedure
 
@@ -172,13 +186,13 @@ Use a `browser` subagent (`Model: "flash"`, strictly on `https://www.recoveryver
 - Concatenate split verses (rows sharing the same `segment_code`, ordered by `id`) and ignore `segment_code === 0` (Psalm superscriptions). For footnotes, filter for non-empty `note_content`.
 
 ### 6. Write the Markdown Files
-Write all requested Markdown files (`index.md`, `綱目附經文.md`, and `週一.md`～`週六.md`) into `<特會主題>/W<NN>/` using the exact verbatim text fetched in Step 5 and zero YAML frontmatter.
+Write all 8 Markdown files (`index.md`, `綱目附經文.md`, and `週一.md`～`週六.md`) into `<特會主題>/W<NN>/` using the exact verbatim text fetched in Step 5, default-collapsed `<details>` blocks for cited scriptures, and zero YAML frontmatter.
 
 ### 7. Validate Output
 Run a verification check before reporting completion:
-1. Confirm all target `.md` files exist under `<特會主題>/W<NN>/` and none start with `---` YAML frontmatter.
-2. In `綱目附經文.md`: confirm no `【週一】`～`【週六】` dividers, `晨興餧養`, or `信息選讀` remain; confirm every outline point and every verse in long ranges is present.
-3. In `週一.md`～`週六.md`: confirm each file starts with `# <週次> <星期>` + ````主題：```<篇題>``` ````, contains only `## 晨興餧養` and `## 信息選讀` (plus optional trailing `---` and `**參讀**：...`), and every cited scripture appears in a `>` blockquote.
-4. In `index.md`: confirm it starts with `# <週次>` + ````主題：```<篇題>``` ````, links to `綱目附經文.html` and `週一.html`～`週六.html`, and includes only each day's opening `晨興餧養` key verses in `>` blockquotes.
-5. Confirm balanced quotation marks (`「」`, `『』`, `“”`) on every blockquoted verse and footnote, and no stray `\u00a0` artifacts.
+1. Confirm all 8 target `.md` files exist under `<特會主題>/W<NN>/` and none start with `---` YAML frontmatter.
+2. In `綱目附經文.md`: confirm no `【週一】`～`【週六】` dividers, `晨興餧養`, or `信息選讀` remain; confirm every outline point and every verse in long ranges is present inside a default-collapsed `<details>` block (with blank lines around inner `>` blockquotes).
+3. In `週一.md`～`週六.md`: confirm each file starts with `# <週次> <星期>` + ````主題：```<篇題>``` ````, contains only `## 晨興餧養` and `## 信息選讀` (plus optional trailing `---` and `**參讀**：...`), keeps the opening `晨興餧養` key verses unwrapped as a bare `>` blockquote, and wraps all additional commentary/reading cited scriptures in default-collapsed `<details>` blocks.
+4. In `index.md`: confirm it starts with `# <週次>` + ````主題：```<篇題>``` ````, links to `綱目附經文.html` and `週一.html`～`週六.html`, and includes only each day's opening `晨興餧養` key verses as bare `>` blockquotes.
+5. Confirm balanced quotation marks (`「」`, `『』`, `“”`) on every blockquoted verse and footnote, balanced `<details>`/`</details>` tags with proper blank lines, and no stray `\u00a0` artifacts.
 6. Report all generated file paths with clickable `file://` links.

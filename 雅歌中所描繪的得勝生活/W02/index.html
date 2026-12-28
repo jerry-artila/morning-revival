@@ -768,6 +768,79 @@ html[data-theme="dark"] {
   font-family: var(--font-body);
   font-size: 1em;
 }
+
+/* 可摺疊經文區塊（<details> + <summary>） */
+main.md-content details {
+  margin: 0.5rem 0 var(--paragraph-spacing);
+  background-color: var(--quote-bg);
+  border: 1px solid var(--color-border);
+  border-left: var(--quote-border-left-width) solid var(--quote-border-color);
+  border-radius: var(--quote-radius);
+  overflow: hidden;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+main.md-content details > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.45em 0.9em;
+  font-size: 0.85em;
+  line-height: 1.45;
+  color: var(--color-muted);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+main.md-content details > summary::-webkit-details-marker {
+  display: none;
+}
+
+main.md-content details > summary::before {
+  content: "▸";
+  display: inline-block;
+  flex: 0 0 auto;
+  font-size: 0.9em;
+  color: var(--quote-border-color);
+  transition: transform 0.18s ease;
+}
+
+main.md-content details > summary:hover {
+  color: var(--color-text);
+}
+
+main.md-content details[open] > summary {
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-border);
+}
+
+main.md-content details[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+main.md-content details > blockquote {
+  margin: 0;
+  padding: var(--quote-padding-y) var(--quote-padding-x);
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+main.md-content details > blockquote::before {
+  content: none;
+}
+
+main.md-content details > blockquote > p:first-child {
+  margin-top: 0;
+}
+
+main.md-content details > blockquote > :last-child {
+  margin-bottom: 0;
+}
   </style>
 </head>
 <body>

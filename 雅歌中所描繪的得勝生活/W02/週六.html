@@ -768,6 +768,79 @@ html[data-theme="dark"] {
   font-family: var(--font-body);
   font-size: 1em;
 }
+
+/* 可摺疊經文區塊（<details> + <summary>） */
+main.md-content details {
+  margin: 0.5rem 0 var(--paragraph-spacing);
+  background-color: var(--quote-bg);
+  border: 1px solid var(--color-border);
+  border-left: var(--quote-border-left-width) solid var(--quote-border-color);
+  border-radius: var(--quote-radius);
+  overflow: hidden;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+main.md-content details > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.45em 0.9em;
+  font-size: 0.85em;
+  line-height: 1.45;
+  color: var(--color-muted);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+main.md-content details > summary::-webkit-details-marker {
+  display: none;
+}
+
+main.md-content details > summary::before {
+  content: "▸";
+  display: inline-block;
+  flex: 0 0 auto;
+  font-size: 0.9em;
+  color: var(--quote-border-color);
+  transition: transform 0.18s ease;
+}
+
+main.md-content details > summary:hover {
+  color: var(--color-text);
+}
+
+main.md-content details[open] > summary {
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-border);
+}
+
+main.md-content details[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+main.md-content details > blockquote {
+  margin: 0;
+  padding: var(--quote-padding-y) var(--quote-padding-x);
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+main.md-content details > blockquote::before {
+  content: none;
+}
+
+main.md-content details > blockquote > p:first-child {
+  margin-top: 0;
+}
+
+main.md-content details > blockquote > :last-child {
+  margin-bottom: 0;
+}
   </style>
 </head>
 <body>
@@ -820,6 +893,8 @@ html[data-theme="dark"] {
 <p><strong>出十五26</strong> 又說，你若留意聽耶和華你神的話，又行我眼中看為正的事，側耳聽我的誡命，守我一切的律例，我就不將所加與埃及人的疾病加在你身上，因為我是醫治你的耶和華。</p>
 </blockquote>
 <p>加拉太六章十七節的烙印是指烙在奴僕身上的記號，以指明他們的主人。就保羅說，他是基督的奴僕（羅一1），他的烙印，在肉身方面，是他在忠信服事他的主人時，所受之傷的疤痕（林後十一23～27）；在屬靈方面，是表徵他所過生活的特徵，與主耶穌在地上所過的一樣。這樣的生活，乃是不斷的被釘死（約十二24），行神的意思（六38），不尋求自己的榮耀，只尋求神的榮耀（七18），服從並順從神，以至死在十字架上（腓二8）等等。使徒跟從主耶穌的榜樣，帶着烙印，就是主生活的特徵（加拉太書生命讀經，三三三頁）。</p>
+<details>
+<summary>經文：羅一1、林後十一23～27、約十二24、六38、七18、腓二8（共 10 節）</summary>
 <blockquote>
 <p><strong>羅一1</strong> 基督耶穌的奴僕保羅，蒙召的使徒，被分別出來歸於神福音的；</p>
 <p><strong>林後十一23</strong> 他們是基督的執事麼？我瘋狂的說，我更是！論勞苦，是更多的；論下監，是更多的；論鞭打，是過重的；論冒死，是屢次有的。</p>
@@ -832,18 +907,25 @@ html[data-theme="dark"] {
 <p><strong>約七18</strong> 那從自己說的，是尋求自己的榮耀；惟有那尋求差祂來者之榮耀的，這人纔是真的，在祂裏面沒有不義。</p>
 <p><strong>腓二8</strong> 既顯為人的樣子，就降卑自己，順從至死，且死在十字架上。</p>
 </blockquote>
+</details>
 <h2 id="heading-1">信息選讀</h2>
 <p>神引領祂的百姓到瑪拉，這指明當我們在復活的範圍裏生活行動時，神將把我們帶到苦境，就是瑪拉〔出十五23〕。雲柱領百姓到一個地方，那裏有水，但水是苦的。當百姓發現水是苦的，他們『向摩西發怨言，說，我們喝甚麼呢？』（24）我們也發過怨言，抱怨我們的苦境，和以色列人一樣。…但摩西真是主的僕人，他不與這些發怨言並抱怨的百姓相爭，反倒呼求耶和華（25）。</p>
+<details>
+<summary>經文：出十五23～25</summary>
 <blockquote>
 <p><strong>出十五23</strong> 到了瑪拉，不能喝那裏的水，因為水苦；所以那地名叫瑪拉。</p>
 <p><strong>出十五24</strong> 百姓向摩西發怨言，說，我們喝甚麼呢？</p>
 <p><strong>出十五25</strong> 摩西呼求耶和華，耶和華指示他一棵樹。他把樹丟在水裏，水就變甜了。耶和華在那裏為他們定了律例、典章，在那裏試驗他們；</p>
 </blockquote>
+</details>
 <p>主答應他的呼求，指示他一棵樹（25）。摩西把樹丟在水裏，水就變甜了。彼前二章二十四節指明這樹表徵基督的十字架。因此，醫治苦水的樹，表明主被釘在其上的十字架。基督的十字架，這獨一的十字架，乃是醫治的十字架。</p>
+<details>
+<summary>經文：出十五25、彼前二24</summary>
 <blockquote>
 <p><strong>出十五25</strong> 摩西呼求耶和華，耶和華指示他一棵樹。他把樹丟在水裏，水就變甜了。耶和華在那裏為他們定了律例、典章，在那裏試驗他們；</p>
 <p><strong>彼前二24</strong> 祂在木頭上，在祂的身體裏，親自擔當了我們的罪，使我們既然向罪死了，就得以向義活著；因祂受的鞭傷，你們便得了醫治。</p>
 </blockquote>
+</details>
 <p>這幅圖畫符合我們屬靈的經歷。…一面，我們就像發怨言並抱怨的百姓。另一面，我們卻像呼求耶和華的摩西。當我們在禱告中呼求主時，祂就指示我們釘十字架之基督的異象。我們需要看見十字架的異象。我們看見了這個異象，就將基督的十字架應用於我們的處境，苦水立即就變甜了。</p>
 <p>去年我的妻子和我來到真正的瑪拉，一個非常苦的境遇裏。但因着我們在復活的範圍裏生活行動，就能經歷主耶穌的十字架，並活出釘死的生命。我們豐富地享受丟在苦境中醫治的樹。這樹使苦水變甜。…不錯，我的妻子和我因着苦的環境而受苦。然而，因為醫治之樹和釘十字架的生命應用到我們的處境中，我們最終享受到了甘甜。這是在復活的範圍中，經歷並享受基督之死的路。</p>
 <p>當我在苦的環境中，主常以基督的十字架指示我。我領悟我需要接受十字架，並過釘十字架的生活。這拯救我脫離苦境，並且我的苦境也得了醫治。但同時主也常常向我顯明，在我裏面有苦味。我看見在我己裏的苦味與環境裏的苦味同樣多。我也看見我的全人—靈、魂、體—都是苦的，我需要把基督的十字架應用到我全人的每一面。就屬靈上、心理上和肉身上說，我都需要應用基督的十字架。我一再的經歷主這樣的醫治。當我的環境得了醫治，我裏面也得了醫治；在我的環境和我的全人裏，苦味都變甜了（出埃及記生命讀經，四○三至四○七頁）。</p>

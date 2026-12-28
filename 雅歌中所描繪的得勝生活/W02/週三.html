@@ -768,6 +768,79 @@ html[data-theme="dark"] {
   font-family: var(--font-body);
   font-size: 1em;
 }
+
+/* 可摺疊經文區塊（<details> + <summary>） */
+main.md-content details {
+  margin: 0.5rem 0 var(--paragraph-spacing);
+  background-color: var(--quote-bg);
+  border: 1px solid var(--color-border);
+  border-left: var(--quote-border-left-width) solid var(--quote-border-color);
+  border-radius: var(--quote-radius);
+  overflow: hidden;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+main.md-content details > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.45em 0.9em;
+  font-size: 0.85em;
+  line-height: 1.45;
+  color: var(--color-muted);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+main.md-content details > summary::-webkit-details-marker {
+  display: none;
+}
+
+main.md-content details > summary::before {
+  content: "▸";
+  display: inline-block;
+  flex: 0 0 auto;
+  font-size: 0.9em;
+  color: var(--quote-border-color);
+  transition: transform 0.18s ease;
+}
+
+main.md-content details > summary:hover {
+  color: var(--color-text);
+}
+
+main.md-content details[open] > summary {
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-border);
+}
+
+main.md-content details[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+main.md-content details > blockquote {
+  margin: 0;
+  padding: var(--quote-padding-y) var(--quote-padding-x);
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+main.md-content details > blockquote::before {
+  content: none;
+}
+
+main.md-content details > blockquote > p:first-child {
+  margin-top: 0;
+}
+
+main.md-content details > blockquote > :last-child {
+  margin-bottom: 0;
+}
   </style>
 </head>
 <body>
@@ -820,23 +893,35 @@ html[data-theme="dark"] {
 <p><strong>腓三10</strong> 使我認識基督、並祂復活的大能、以及同祂受苦的交通，模成祂的死，</p>
 </blockquote>
 <p>我們很難達到十字架（由磐石穴和陡岩的隱密處所表徵）〔歌二14〕，並留在那裏。這時候佳偶看見基督好像羚羊躥山，又像小牡鹿越嶺而來。要達到陡岩的隱密處，路是崎嶇的。接受基督的釘十字架，將我們置於死地，乃是崎嶇的路，不容易達到。甚至達到這地方以後，也很難留在那裏。…這是我們需要基督復活大能的原因〔參腓三10〕。…基督是羚羊，滿了躥山的能力，是小牡鹿，滿了越嶺的能力。這是復活的大能。我們被釘十字架，不是藉着我們天然的生命，或天然的力量，乃是藉着基督復活的大能（李常受文集一九九四至一九九七年第三冊，三八一至三八二頁）。</p>
+<details>
+<summary>經文：歌二14</summary>
 <blockquote>
 <p><strong>歌二14</strong> 我的鴿子阿，你在磐石穴中，在陡巖的隱密處，求你讓我得見你的面貌，得聽你的聲音；因為你的聲音甘甜，你的面貌秀美。</p>
 </blockquote>
+</details>
 <h2 id="heading-1">信息選讀</h2>
 <p>對基督一切的經歷，都與祂的死、祂的復活和祂的靈有關。…我們要認識基督復活的大能，就必須學習不斷地從我們的心思轉向靈（羅八6）。…我們轉向我們的靈並且禱告時，那靈立刻作為復活的大能與我們同在。…我們享受祂復活的大能，祂在我們的經歷中就是得勝的，我們也是得勝的。藉着基督復活的大能，在祂的釘十字架裏經歷祂的路，乃是藉着在我們靈裏的那靈自己。…我們要經歷基督並得着基督，就需要認識基督的包羅萬有；也需要認識我們有人重生的靈，並認識今天神的靈成了基督終極完成、賜生命的靈，作祂復活的大能。…然後纔能經歷基督並得着祂。</p>
+<details>
+<summary>經文：羅八6</summary>
 <blockquote>
 <p><strong>羅八6</strong> 因為心思置於肉體，就是死；心思置於靈，乃是生命平安。</p>
 </blockquote>
+</details>
 <p>基督要祂的尋求者駐留於十字架，就是停留在『磐石穴中』，和『陡岩的隱密處』（歌二14上）。基督要我們不斷的駐留於十字架。弟兄們在他們與妻子的關係上，需要被十字架除去。…我們也許說，在我們的環境中，有些臨到我們、攪擾我們的事乃是撒但的工作，但這些也是神的派定。神的派定是要將我們置於死。在受攪擾的環境中，我們必須學習將我們的心思轉向靈，接受那靈這復活大能的加強。</p>
+<details>
+<summary>經文：歌二14（上）</summary>
 <blockquote>
 <p><strong>歌二14（上）</strong> 我的鴿子阿，你在磐石穴中，在陡巖的隱密處，求你讓我得見你的面貌，得聽你的聲音；因為你的聲音甘甜，你的面貌秀美。</p>
 </blockquote>
+</details>
 <p>基督要在十字架這磐石穴中和陡岩的隱密處，得見佳偶的面貌，得聽她的聲音（14下）。駐留於十字架是件難事，如同走崎嶇的路進到磐石穴中和陡岩的隱密處。這惟有憑羚羊的躥山和小牡鹿的越嶺所顯示基督復活的大能纔能達到，而不是憑她天然的生命。這就是『否認』她自己，如主在馬太十六章二十四節所囑咐的。這也就是藉着基督復活的大能，模成祂的死。</p>
+<details>
+<summary>經文：歌二14（下）、太十六24</summary>
 <blockquote>
 <p><strong>歌二14（下）</strong> 我的鴿子阿，你在磐石穴中，在陡巖的隱密處，求你讓我得見你的面貌，得聽你的聲音；因為你的聲音甘甜，你的面貌秀美。</p>
 <p><strong>太十六24</strong> 於是耶穌對門徒說，若有人要跟從我，就當否認己，背起他的十字架，並跟從我。</p>
 </blockquote>
+</details>
 <p>我們需要經歷三一神作金、銀、寶石，然後我們就能以三一神成全別人，幫助他們否認自己，使他們能以新的方式與主同在，好得更新，被變化，完全成為神新造中的新人。我們惟有藉着基督復活的大能，模成祂的死，纔能脫離己而被變化。藉着被十字架除去，我們就完全成為神新造中的新人，使神得以完成祂的經綸，好叫我們能成為基督生機的身體（李常受文集一九九四至一九九七年第三冊，三八二至三八四頁）。</p>
 <hr>
 <p><strong>參讀</strong>：雅歌生命讀經，第三篇。</p>

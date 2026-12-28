@@ -768,6 +768,79 @@ html[data-theme="dark"] {
   font-family: var(--font-body);
   font-size: 1em;
 }
+
+/* 可摺疊經文區塊（<details> + <summary>） */
+main.md-content details {
+  margin: 0.5rem 0 var(--paragraph-spacing);
+  background-color: var(--quote-bg);
+  border: 1px solid var(--color-border);
+  border-left: var(--quote-border-left-width) solid var(--quote-border-color);
+  border-radius: var(--quote-radius);
+  overflow: hidden;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+main.md-content details > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.45em 0.9em;
+  font-size: 0.85em;
+  line-height: 1.45;
+  color: var(--color-muted);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+main.md-content details > summary::-webkit-details-marker {
+  display: none;
+}
+
+main.md-content details > summary::before {
+  content: "▸";
+  display: inline-block;
+  flex: 0 0 auto;
+  font-size: 0.9em;
+  color: var(--quote-border-color);
+  transition: transform 0.18s ease;
+}
+
+main.md-content details > summary:hover {
+  color: var(--color-text);
+}
+
+main.md-content details[open] > summary {
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-border);
+}
+
+main.md-content details[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+main.md-content details > blockquote {
+  margin: 0;
+  padding: var(--quote-padding-y) var(--quote-padding-x);
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+main.md-content details > blockquote::before {
+  content: none;
+}
+
+main.md-content details > blockquote > p:first-child {
+  margin-top: 0;
+}
+
+main.md-content details > blockquote > :last-child {
+  margin-bottom: 0;
+}
   </style>
 </head>
 <body>
@@ -824,20 +897,28 @@ html[data-theme="dark"] {
 <h2 id="heading-1">信息選讀</h2>
 <p>誇耀產生己。己是由誇耀自己、高抬自己和榮耀自己所產生的。我們越誇耀自己，我們的己就變得越強。基於我們的誇耀，我們高抬自己，然後我們榮耀自己。我們也許不承認這點，反而會說，『我將一切榮耀歸與神。』但我們仍接受高舉。得高舉的意思是得榮耀。高舉神就是榮耀祂。這表明驕傲是己的根源。</p>
 <p>這使〔基督的佳偶〕落到內顧自己；這個內顧自己成了隔離的牆，使她離開基督的同在（歌二9）。聖經告訴我們要望斷一切以及於耶穌（來十二2），但內顧自己總是使我們往自己裏面看。…我們內顧自己時也許問：『我仍然完全麼？我在神眼中仍是這樣美好麼，或者我有點墮落了？』這樣的內顧自己使己增加，帶進隔離的牆，使我們與基督的同在分開。</p>
+<details>
+<summary>經文：歌二9、來十二2</summary>
 <blockquote>
 <p><strong>歌二9</strong> 我的良人好像羚羊，或像小牡鹿。他站在我們牆壁後，從窗戶往裏觀看，從窗櫺往裏探視。</p>
 <p><strong>來十二2</strong> 望斷以及於耶穌，就是我們信心的創始者與成終者；祂為那擺在前面的喜樂，就輕看羞辱，忍受了十字架，便坐在神寶座的右邊。</p>
 </blockquote>
+</details>
 <p>我們這樣內顧自己，就有牆在我們與主之間建立起來。我們發覺祂在外面，我們在裏面，這發現使我們更為內顧自己。我們也許問：『為甚麼我沒有主的同在？似乎我在牆裏，祂在牆外。為甚麼？』這成了一個循環，己在其中一直長大、增加。然後己成了監牢，監禁着我們。</p>
 <p>這種屬靈的疾病不是冷淡的人所經歷的，乃是為主火熱的人所經歷的。你越為主火熱，你的己也許就越被建立。…至終，己成為中心。你的整個生活同其一切細節，都以你的己為中心。</p>
 <p>這個內顧自己的怪僻，成了『小狐狸』，毀壞基督在眾召會中繁茂的復活（歌二15）。…但每次我們願意將我們的己連同我們的怪僻釘十字架，復活就會隨之而來。復活在雅歌二章十一至十三節是由冬天過去、雨水止住、百花開放、百鳥鳴叫、斑鳩的聲音、無花果樹成熟、葡萄樹開花放香所表徵。我們若不願意釘十字架，卻留在我們的怪僻裏，這『小狐狸』就會毀壞我們對基督復活的經歷。</p>
+<details>
+<summary>經文：歌二15、二11～13（共 4 節）</summary>
 <blockquote>
 <p><strong>歌二15</strong> 要給我們擒拿狐狸，就是毀壞葡萄園的小狐狸；因為我們的葡萄園正在開花。</p>
 <p><strong>歌二11</strong> 因為冬天已過，雨水也止住過去了。</p>
 <p><strong>歌二12</strong> 地上百花開放，百鳥鳴叫的時候已經來到；斑鳩的聲音在我們境內也聽見了。</p>
 <p><strong>歌二13</strong> 無花果樹的果子漸漸成熟，葡萄樹開花放香。我的佳偶，我的美人，起來，與我同去。</p>
 </blockquote>
+</details>
 <p>因此，基督好像羚羊躥山，又像小牡鹿越嶺而來，顯出祂勝過艱難的復活大能，而一再呼召佳偶從她下沉的光景中起來，並從那使她與基督分開的情形中出來，與基督同去（8～10、13下）。照着我們的光景和情形，我們的確需要讓十字架除去我們的怪僻。…但我們越運用自己的努力除去自己，撒但就越會進來激起我們的爭論。這與屬靈的爭戰有關。要接受基督的釘十字架，被置於死地，我們就需要基督復活的大能（腓三10）（李常受文集一九九四至一九九七年第三冊，三七九至三八一頁）。</p>
+<details>
+<summary>經文：歌二8～10、二13（下）、腓三10（共 5 節）</summary>
 <blockquote>
 <p><strong>歌二8</strong> 聽阿，是我良人的聲音；看哪，他躥山越嶺而來。</p>
 <p><strong>歌二9</strong> 我的良人好像羚羊，或像小牡鹿。他站在我們牆壁後，從窗戶往裏觀看，從窗櫺往裏探視。</p>
@@ -845,6 +926,7 @@ html[data-theme="dark"] {
 <p><strong>歌二13（下）</strong> 無花果樹的果子漸漸成熟，葡萄樹開花放香。我的佳偶，我的美人，起來，與我同去。</p>
 <p><strong>腓三10</strong> 使我認識基督、並祂復活的大能、以及同祂受苦的交通，模成祂的死，</p>
 </blockquote>
+</details>
 <hr>
 <p><strong>參讀</strong>：雅歌結晶讀經，第五至六篇。</p>
 

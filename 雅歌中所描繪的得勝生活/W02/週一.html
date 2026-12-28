@@ -768,6 +768,79 @@ html[data-theme="dark"] {
   font-family: var(--font-body);
   font-size: 1em;
 }
+
+/* 可摺疊經文區塊（<details> + <summary>） */
+main.md-content details {
+  margin: 0.5rem 0 var(--paragraph-spacing);
+  background-color: var(--quote-bg);
+  border: 1px solid var(--color-border);
+  border-left: var(--quote-border-left-width) solid var(--quote-border-color);
+  border-radius: var(--quote-radius);
+  overflow: hidden;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+main.md-content details > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.45em 0.9em;
+  font-size: 0.85em;
+  line-height: 1.45;
+  color: var(--color-muted);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+main.md-content details > summary::-webkit-details-marker {
+  display: none;
+}
+
+main.md-content details > summary::before {
+  content: "▸";
+  display: inline-block;
+  flex: 0 0 auto;
+  font-size: 0.9em;
+  color: var(--quote-border-color);
+  transition: transform 0.18s ease;
+}
+
+main.md-content details > summary:hover {
+  color: var(--color-text);
+}
+
+main.md-content details[open] > summary {
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-border);
+}
+
+main.md-content details[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+main.md-content details > blockquote {
+  margin: 0;
+  padding: var(--quote-padding-y) var(--quote-padding-x);
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+main.md-content details > blockquote::before {
+  content: none;
+}
+
+main.md-content details > blockquote > p:first-child {
+  margin-top: 0;
+}
+
+main.md-content details > blockquote > :last-child {
+  margin-bottom: 0;
+}
   </style>
 </head>
 <body>
@@ -819,15 +892,23 @@ html[data-theme="dark"] {
 <p><strong>詩四五1</strong> 我心裏湧出美辭，講說我論到王的作品。我的舌頭是快手的筆。</p>
 </blockquote>
 <p>『你的聲音甘甜…。』〔歌二14〕聲音，一面是禱告，一面是讚美（參瑪三16）。在第一段，差不多都是女子的傾向、追求，是她一直盼望得着王。所以在那裏王不過說她的眼好像鴿子眼而已。許多的讚美，都是讚美王的。所以第一段不過是『王之於女子』而已。但是，王是中心，她是應該為王活着的。第一段怎樣是女子作中心，照樣，現在〔第二段〕是王作中心了。女子不過是附屬於王的，女子應當滿足王的心（她已經得着王了，已經得着滿足了）。現在不是女子羡慕王、欣賞王的時候；現在是王來欣賞女子，王來觀看她、戀慕她。從前是基督為我，現在是我為基督（倪柝聲文集第二輯第三冊，四二頁）。</p>
+<details>
+<summary>經文：瑪三16（參）</summary>
 <blockquote>
 <p><strong>瑪三16（參）</strong> 那時，敬畏耶和華的彼此談論；耶和華側耳而聽，且有記念冊在祂面前，記錄那些敬畏耶和華並留意祂名的人。</p>
 </blockquote>
+</details>
 <h2 id="heading-1">信息選讀</h2>
 <p>詩人的舌頭是快手的筆〔詩四五1〕，意思是詩人對所要論到王的事，不需要寫草稿。對王真實的愛，使詩人不需要草稿。…我們若對主耶穌有情深的愛，我們的舌頭就會是快手的筆。我們不需要寫草稿，就豫備好寫我們的愛和我們的讚美（詩篇生命讀經，三○四頁）。</p>
+<details>
+<summary>經文：詩四五1</summary>
 <blockquote>
 <p><strong>詩四五1</strong> 我心裏湧出美辭，講說我論到王的作品。我的舌頭是快手的筆。</p>
 </blockquote>
+</details>
 <p>在雅歌二章八節至三章五節，基督的佳偶蒙祂呼召，藉着與十字架合一，得拯救脫離己。這是基督佳偶經歷中的第二階段。有三個緊要的辭幫助我們解釋這一段：十字架、己以及內顧自己。</p>
+<details>
+<summary>經文：歌二8～三5（共 15 節）</summary>
 <blockquote>
 <p><strong>歌二8</strong> 聽阿，是我良人的聲音；看哪，他躥山越嶺而來。</p>
 <p><strong>歌二9</strong> 我的良人好像羚羊，或像小牡鹿。他站在我們牆壁後，從窗戶往裏觀看，從窗櫺往裏探視。</p>
@@ -845,19 +926,29 @@ html[data-theme="dark"] {
 <p><strong>歌三4</strong> 我剛離開他們，就遇見我心所愛的；我拉住他，不讓他走，直到領他進我母家，到懷我者的內室。</p>
 <p><strong>歌三5</strong> 耶路撒冷的眾女子阿，我指著羚羊或田野的母鹿鄭重的囑咐你們，不要驚動，不要叫醒我所愛的，等她自己情願。</p>
 </blockquote>
+</details>
 <p>磐石穴和陡岩的隱密處〔二14〕，的確表徵十字架是墮落之人安全的地方。我們所在最安全的地方就是十字架。</p>
+<details>
+<summary>經文：歌二14</summary>
 <blockquote>
 <p><strong>歌二14</strong> 我的鴿子阿，你在磐石穴中，在陡巖的隱密處，求你讓我得見你的面貌，得聽你的聲音；因為你的聲音甘甜，你的面貌秀美。</p>
 </blockquote>
+</details>
 <p>己是由內顧自己這虛假藉口掩飾着進來的。…內顧自己，就是藉着內省，省察自己。聖經教導我們要一直望斷以及於耶穌（來十二2）。…我們的己不值得看。然而，每一個達到在基督裏滿足之光景的屬靈人，至終都落到內顧自己之中，不僅省察己，更分析己。當我是個年輕的信徒時，我常常看自己，我不喜歡作任何不榮耀主的事。但事實上我不是顧到主；我是顧到自己，顧到別人對我的想法。這樣內顧自己，是屬靈生命中最大的輭弱，也是最大的仇敵。</p>
+<details>
+<summary>經文：來十二2</summary>
 <blockquote>
 <p><strong>來十二2</strong> 望斷以及於耶穌，就是我們信心的創始者與成終者；祂為那擺在前面的喜樂，就輕看羞辱，忍受了十字架，便坐在神寶座的右邊。</p>
 </blockquote>
+</details>
 <p>我們追求基督並滿足於在基督裏的安息與享受時，也許會非常被己霸佔，並關切己，因而落到內顧自己的情形。因此，我們需要藉着與十字架合一，經歷否認己和破碎己。我們需要留在磐石穴中，並隱藏在陡岩的隱密處。這就是說，我們該天天駐留於十字架。我們應當能與保羅同說，『我已經與基督同釘十字架。』（加二20）我們—『我』，己，天然的人，舊人—已經釘十字架，現今我們該駐留於十字架。這就是在磐石穴中，在陡岩的隱密處。我們如何能達到磐石穴和陡岩的隱密處，就是山上高聳的崎嶇之地？我們如何能留在那裏？惟有藉着基督復活的大能，我們纔能上十字架並留在那裏（腓三10）（雅歌生命讀經，二○、二二、八八至八九頁）。</p>
+<details>
+<summary>經文：加二20、腓三10</summary>
 <blockquote>
 <p><strong>加二20</strong> 我已經與基督同釘十字架；現在活著的，不再是我，乃是基督在我裏面活著；並且我如今在肉身裏所活的生命，是我在神兒子的信裏，與祂聯結所活的，祂是愛我，為我捨了自己。</p>
 <p><strong>腓三10</strong> 使我認識基督、並祂復活的大能、以及同祂受苦的交通，模成祂的死，</p>
 </blockquote>
+</details>
 <hr>
 <p><strong>參讀</strong>：歌中的歌，第二段；詩篇生命讀經，第二十篇。</p>
 

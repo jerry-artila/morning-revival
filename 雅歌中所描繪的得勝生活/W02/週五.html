@@ -768,6 +768,79 @@ html[data-theme="dark"] {
   font-family: var(--font-body);
   font-size: 1em;
 }
+
+/* 可摺疊經文區塊（<details> + <summary>） */
+main.md-content details {
+  margin: 0.5rem 0 var(--paragraph-spacing);
+  background-color: var(--quote-bg);
+  border: 1px solid var(--color-border);
+  border-left: var(--quote-border-left-width) solid var(--quote-border-color);
+  border-radius: var(--quote-radius);
+  overflow: hidden;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+main.md-content details > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.45em 0.9em;
+  font-size: 0.85em;
+  line-height: 1.45;
+  color: var(--color-muted);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+main.md-content details > summary::-webkit-details-marker {
+  display: none;
+}
+
+main.md-content details > summary::before {
+  content: "▸";
+  display: inline-block;
+  flex: 0 0 auto;
+  font-size: 0.9em;
+  color: var(--quote-border-color);
+  transition: transform 0.18s ease;
+}
+
+main.md-content details > summary:hover {
+  color: var(--color-text);
+}
+
+main.md-content details[open] > summary {
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-border);
+}
+
+main.md-content details[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+main.md-content details > blockquote {
+  margin: 0;
+  padding: var(--quote-padding-y) var(--quote-padding-x);
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+main.md-content details > blockquote::before {
+  content: none;
+}
+
+main.md-content details > blockquote > p:first-child {
+  margin-top: 0;
+}
+
+main.md-content details > blockquote > :last-child {
+  margin-bottom: 0;
+}
   </style>
 </head>
 <body>
@@ -821,11 +894,14 @@ html[data-theme="dark"] {
 </blockquote>
 <p>耶穌需要受浸，因為祂成了肉體，而肉體在神眼中是一無用處，只配死和埋葬的。藉着浸，將這樣一個死人埋葬，乃是義路。</p>
 <p>基督職事的開始，是藉着祂的受浸，也是憑父神的施膏（太三16下～17）。將諸天開啟，指明神人受浸的意義被諸天所悅納並印證。父差遣祂的靈降在神人身上，指明三一神與祂是一，作祂職事的源頭、供應、能力和權柄。祂受父神的施膏，乃是向全宇宙，特別向天使宣告，按聖別的靈（神人的神性—羅一4）說，神人是神的兒子，是父所愛的，父所喜悅的（李常受文集一九九四至一九九七年第三冊，六○三頁）。</p>
+<details>
+<summary>經文：太三16（下）、三17、羅一4</summary>
 <blockquote>
 <p><strong>太三16（下）</strong> 耶穌受了浸，隨即從水裏上來，看哪，諸天向祂開了，祂就看見神的靈，彷彿鴿子降下，落在祂身上。</p>
 <p><strong>太三17</strong> 看哪，又有聲音從諸天之上出來，說，這是我的愛子，我所喜悅的。</p>
 <p><strong>羅一4</strong> 按聖別的靈說，是從死人的復活，以大能標出為神的兒子；</p>
 </blockquote>
+</details>
 <h2 id="heading-1">信息選讀</h2>
 <p>背起十字架的意思就是背起神的旨意。…凡不是神旨意的就不是十字架。…主耶穌所經歷的十字架不是罪犯的處決，而是神的旨意。…在聖經中，根據神的命定乃是一夫一妻。…神的旨意總是十字架。但是，如果你把妻子當作十字架而受苦，你就是罪犯。若是你甘願靠着主的恩典接受她，你就是背負十字架的人。…你承認你的妻子是神的旨意和命定。</p>
 <p>我們可以把同樣的原則應用在召會生活中。在宇宙中只有一個召會，在任何地方也應該只有一個召會。一個召會是神的命定和分配。這是祂給我們的分，也是祂的旨意。…也許起初你非常喜歡召會，你享受召會生活的蜜月。但是後來你不喜歡召會，而且希望離開。…但如果我們這樣作，我們就忽略了馬太十六章。若是我們能與召會離婚，就不會有建造。曆世紀以來，許多基督徒像有過許多丈夫的婦人，和某個男人在一起一段時間後，就跟他離婚，為要跟另一個男人在一起。…我們必須承認，一個召會是神的旨意和命定，我們別無選擇。因此，至終召會成為我們必須背負的十字架。…我們都該像基督，把十字架作為祂的選擇和最愛。雖然在召會中我們會遭到難處，但我們無能為力，因為召會就是召會。為此我們都需要禱告說，『主阿，賜給我彀用的恩典，使我成為一個甘願背負十字架的人。』假如你這樣禱告，你就成為一個快樂背負十字架的人，而不是罪犯。結果，你會有真正的建造。</p>

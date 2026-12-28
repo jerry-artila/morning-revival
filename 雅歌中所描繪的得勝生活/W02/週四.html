@@ -768,6 +768,79 @@ html[data-theme="dark"] {
   font-family: var(--font-body);
   font-size: 1em;
 }
+
+/* 可摺疊經文區塊（<details> + <summary>） */
+main.md-content details {
+  margin: 0.5rem 0 var(--paragraph-spacing);
+  background-color: var(--quote-bg);
+  border: 1px solid var(--color-border);
+  border-left: var(--quote-border-left-width) solid var(--quote-border-color);
+  border-radius: var(--quote-radius);
+  overflow: hidden;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+main.md-content details > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.45em 0.9em;
+  font-size: 0.85em;
+  line-height: 1.45;
+  color: var(--color-muted);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+main.md-content details > summary::-webkit-details-marker {
+  display: none;
+}
+
+main.md-content details > summary::before {
+  content: "▸";
+  display: inline-block;
+  flex: 0 0 auto;
+  font-size: 0.9em;
+  color: var(--quote-border-color);
+  transition: transform 0.18s ease;
+}
+
+main.md-content details > summary:hover {
+  color: var(--color-text);
+}
+
+main.md-content details[open] > summary {
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-border);
+}
+
+main.md-content details[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+main.md-content details > blockquote {
+  margin: 0;
+  padding: var(--quote-padding-y) var(--quote-padding-x);
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+main.md-content details > blockquote::before {
+  content: none;
+}
+
+main.md-content details > blockquote > p:first-child {
+  margin-top: 0;
+}
+
+main.md-content details > blockquote > :last-child {
+  margin-bottom: 0;
+}
   </style>
 </head>
 <body>
@@ -822,6 +895,8 @@ html[data-theme="dark"] {
 <p>復活的實際乃是那是靈的基督，就是終極完成的靈。這終極完成的靈是在我們的靈裏。我們的靈成了祂的居所。我們的靈是至聖所，給三一神這終極完成的靈住在我們裏面。這就是為甚麼我們說，『回到你靈裏。』…但為甚麼春天在我們中間逐漸止住？…拒絕十字架使我們遭受冬天這沉睡階段的苦（李常受文集一九九四至一九九七年第三冊，三九五頁）。</p>
 <h2 id="heading-1">信息選讀</h2>
 <p>基督為要使祂的佳偶得着加力並鼓勵，使她起來，離開她內顧自己的下沉光景，就藉着羚羊的躥山和小牡鹿的越嶺，給她看見基督復活的大能，而加她能力（歌二8～9）。我們這些愛基督的人乃是藉着基督這復活的大能，定意否認己而背起十字架（太十六24）。我們有過這樣的定意麼？…我們這些愛基督的人也是藉着基督這復活的大能，使我們能模成基督的死（腓三10），與祂的十字架成為一，就如留在磐石穴中，在陡岩的隱密處（歌二14）。</p>
+<details>
+<summary>經文：歌二8～9、太十六24、腓三10、歌二14（共 5 節）</summary>
 <blockquote>
 <p><strong>歌二8</strong> 聽阿，是我良人的聲音；看哪，他躥山越嶺而來。</p>
 <p><strong>歌二9</strong> 我的良人好像羚羊，或像小牡鹿。他站在我們牆壁後，從窗戶往裏觀看，從窗櫺往裏探視。</p>
@@ -829,26 +904,36 @@ html[data-theme="dark"] {
 <p><strong>腓三10</strong> 使我認識基督、並祂復活的大能、以及同祂受苦的交通，模成祂的死，</p>
 <p><strong>歌二14</strong> 我的鴿子阿，你在磐石穴中，在陡巖的隱密處，求你讓我得見你的面貌，得聽你的聲音；因為你的聲音甘甜，你的面貌秀美。</p>
 </blockquote>
+</details>
 <p>基督藉着祂復活的繁茂豐富，來鼓勵祂的尋求者（11～13）。沉睡的日子（冬天）已經過去，試煉（雨水）也止住過去了。各面顯出的生命如同百花開放。讚美—鳴叫—的時候已經來到。果樹的果子漸漸成熟，葡萄樹開花放香。這是基督復活之豐富的描繪。</p>
+<details>
+<summary>經文：歌二11～13</summary>
 <blockquote>
 <p><strong>歌二11</strong> 因為冬天已過，雨水也止住過去了。</p>
 <p><strong>歌二12</strong> 地上百花開放，百鳥鳴叫的時候已經來到；斑鳩的聲音在我們境內也聽見了。</p>
 <p><strong>歌二13</strong> 無花果樹的果子漸漸成熟，葡萄樹開花放香。我的佳偶，我的美人，起來，與我同去。</p>
 </blockquote>
+</details>
 <p>復活的基督成為賜生命的靈，作祂復活的實際（約十一25）。基督的復活與賜人生命的靈相聯。這賜生命的靈住在我們的靈裏（羅八11，弗二22）。因此，我們由賜生命之靈所內住的重生之靈，成了至聖所，作神的居所，與第三層天上的至聖所相聯（來四16）。</p>
+<details>
+<summary>經文：約十一25、羅八11、弗二22、來四16（共 4 節）</summary>
 <blockquote>
 <p><strong>約十一25</strong> 耶穌對她說，我是復活，我是生命；信入我的人，雖然死了，也必復活；</p>
 <p><strong>羅八11</strong> 然而那叫耶穌從死人中復活者的靈，若住在你們裏面，那叫基督從死人中復活的，也必藉著祂住在你們裏面的靈，賜生命給你們必死的身體。</p>
 <p><strong>弗二22</strong> 你們也在祂裏面同被建造，成為神在靈裏的居所。</p>
 <p><strong>來四16</strong> 所以我們只管坦然無懼的來到施恩的寶座前，為要受憐憫，得恩典，作應時的幫助。</p>
 </blockquote>
+</details>
 <p>我們要經歷賜生命的靈在我們靈裏作復活的實際，就必須分辨我們的靈與魂。在我們的魂裏我們是舊人（弗四22），屬魂的人，天然的人（林前二14）。在我們的靈裏我們是新人（弗四24），屬靈的人（林前二14～15），在我們的靈裏生活行動，這靈是神的至聖所，由賜生命之靈，那是靈的基督，所內住並調和。我們乃是在這樣調和的靈裏有分於並經歷基督的復活，而基督復活的實際乃是包羅萬有、賜生命、複合的靈，也就是經過過程並終極完成之三一神的終極完成。藉此我們能看見，復活有個基礎，這基礎就是基督的死。今天這復活實化在那靈裏。那靈是復活的實際。因此，這三者—基督的死、基督的復活和基督的靈—是我們在我們靈裏享受基督、經歷基督並得着基督的憑藉。基督的死、基督的復活和基督的靈，在我們的靈裏乃是一，是一個活的人位，這活的人位就是複合的靈，包羅萬有的靈，作經過過程並終極完成之三一神的終極完成。我們天天都能享受、經歷並得着這奇妙的一位作為復活，加力並鼓勵我們走十字架的路（李常受文集一九九四至一九九七年第三冊，三九五至三九八頁）。</p>
+<details>
+<summary>經文：弗四22、林前二14、弗四24、林前二15（共 4 節）</summary>
 <blockquote>
 <p><strong>弗四22</strong> 在從前的生活樣式上，脫去了舊人，這舊人是照著那迷惑的情慾敗壞的；</p>
 <p><strong>林前二14</strong> 然而屬魂的人不領受神的靈的事，因他以這些事為愚拙，並且他不能明白，因為這些事是憑靈看透的。</p>
 <p><strong>弗四24</strong> 並且穿上了新人，這新人是照著神，在那實際的義和聖中所創造的。</p>
 <p><strong>林前二15</strong> 惟有屬靈的人看透萬事，卻沒有一人看透他。</p>
 </blockquote>
+</details>
 <hr>
 <p><strong>參讀</strong>：雅歌中所描繪的生命與建造，第四至五章。</p>
 
