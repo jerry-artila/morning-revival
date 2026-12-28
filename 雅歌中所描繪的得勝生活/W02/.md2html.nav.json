@@ -1,0 +1,13 @@
+{
+  "title": "本週目錄",
+  "items": [
+    { "label": "經文匯總", "href": "index.html" },
+    { "label": "本週綱目", "href": "綱目.html" },
+    { "label": "週一信息", "href": "週一.html" },
+    { "label": "週二信息", "href": "週二.html" },
+    { "label": "週三信息", "href": "週三.html" },
+    { "label": "週四信息", "href": "週四.html" },
+    { "label": "週五信息", "href": "週五.html" },
+    { "label": "週六信息", "href": "週六.html" }
+  ]
+}

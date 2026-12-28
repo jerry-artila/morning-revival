@@ -841,6 +841,94 @@ main.md-content details > blockquote > p:first-child {
 main.md-content details > blockquote > :last-child {
   margin-bottom: 0;
 }
+
+/* 總覽頁可點擊 H2 標題（綱目、週一～週六）：緊跟箭頭導引 + 整列可點擊 */
+main.md-content h2 > a {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.15em 0.35em;
+  margin: -0.15em -0.35em;
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+main.md-content h2 > a::after {
+  content: "→";
+  display: inline-block;
+  font-size: 0.85em;
+  font-weight: 400;
+  color: var(--color-link);
+  opacity: 0.85;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+main.md-content h2 > a:hover,
+main.md-content h2 > a:focus-visible {
+  color: var(--color-link);
+  background-color: var(--quote-bg);
+  text-decoration: none;
+}
+
+main.md-content h2 > a:hover::after,
+main.md-content h2 > a:focus-visible::after {
+  transform: translateX(4px);
+  opacity: 1;
+}
+
+/* 總覽頁頂部快速導覽按鈕群組（綱目置頂整列 + 週一～週六工整格線） */
+main.md-content nav.quick-nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin: 1.25rem 0 1.75rem;
+}
+
+@media (min-width: 720px) {
+  main.md-content nav.quick-nav {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+main.md-content nav.quick-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.45em 0.5em;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background-color: var(--quote-bg);
+  color: var(--color-text);
+  font-size: 0.9em;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+main.md-content nav.quick-nav a.quick-nav-outline {
+  grid-column: 1 / -1;
+  border-color: var(--quote-border-color);
+  color: var(--color-h2);
+}
+
+main.md-content nav.quick-nav a:hover,
+main.md-content nav.quick-nav a:focus-visible {
+  border-color: var(--color-link);
+  color: var(--color-link);
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+main.md-content nav.quick-nav a:active {
+  transform: translateY(0);
+}
   </style>
 </head>
 <body>
@@ -863,39 +951,36 @@ main.md-content details > blockquote > :last-child {
   </header>
 
   <div id="md-drawer-backdrop" class="md-drawer-backdrop" aria-hidden="true"></div>
-  <aside id="md-drawer" class="md-drawer" aria-label="文章標題目錄" aria-hidden="true">
+  <aside id="md-drawer" class="md-drawer" aria-label="本週目錄" aria-hidden="true">
     <div class="md-drawer-header">
-      <span class="md-drawer-heading">文章目錄</span>
+      <span class="md-drawer-heading">本週目錄</span>
       <button type="button" id="md-drawer-close" class="md-btn" aria-label="關閉目錄">✕</button>
     </div>
     <nav class="md-toc-nav">
       <ul class="md-toc-list">
         <li class="md-toc-item md-toc-level-1">
-          <a class="md-toc-link" href="#heading" data-target-id="heading">二○二六年、感恩節國際相調特會『雅歌中所描繪的得勝生活』</a>
+          <a class="md-toc-link" href="index.html">經文匯總</a>
         </li>
-        <li class="md-toc-item md-toc-level-2">
-          <a class="md-toc-link" href="#heading-1" data-target-id="heading-1">第二週、雅歌的第二階段—蒙呼召藉與十字架合一脫離己</a>
+        <li class="md-toc-item md-toc-level-1">
+          <a class="md-toc-link is-active" href="%e7%b6%b1%e7%9b%ae.html" aria-current="page">本週綱目</a>
         </li>
-        <li class="md-toc-item md-toc-level-3">
-          <a class="md-toc-link" href="#8513173224" data-target-id="8513173224">讀經：歌二8～三5，太三13～17，二一32，十六24</a>
+        <li class="md-toc-item md-toc-level-1">
+          <a class="md-toc-link" href="%e9%80%b1%e4%b8%80.html">週一信息</a>
         </li>
-        <li class="md-toc-item md-toc-level-3">
-          <a class="md-toc-link" href="#heading-2" data-target-id="heading-2">壹、我們必須看見，雅歌引導我們領會並認識那由所羅門所豫表的基督，作我們復活、升天、登寶座和要來的王：</a>
+        <li class="md-toc-item md-toc-level-1">
+          <a class="md-toc-link" href="%e9%80%b1%e4%ba%8c.html">週二信息</a>
         </li>
-        <li class="md-toc-item md-toc-level-3">
-          <a class="md-toc-link" href="#heading-3" data-target-id="heading-3">貳、在雅歌二章八節至三章五節，基督的佳偶蒙基督呼召藉與十字架合一而脫離己；有三個緊要的辭幫助我們解釋這一段—『十字架』、『己』以及『內顧自己』。</a>
+        <li class="md-toc-item md-toc-level-1">
+          <a class="md-toc-link" href="%e9%80%b1%e4%b8%89.html">週三信息</a>
         </li>
-        <li class="md-toc-item md-toc-level-3">
-          <a class="md-toc-link" href="#89" data-target-id="89">叁、『聽阿，是我良人的聲音；看哪，他躥山越嶺而來。我的良人好像羚羊，或像小牡鹿。他站在我們牆壁後，從窗戶往裏觀看，從窗櫺往裏探視』—二8～9：</a>
+        <li class="md-toc-item md-toc-level-1">
+          <a class="md-toc-link" href="%e9%80%b1%e5%9b%9b.html">週四信息</a>
         </li>
-        <li class="md-toc-item md-toc-level-3">
-          <a class="md-toc-link" href="#14-1" data-target-id="14-1">肆、『我的鴿子阿，你在磐石穴中，在陡岩的隱密處，求你讓我得見你的面貌，得聽你的聲音；因為你的聲音甘甜，你的面貌秀美』—歌二14：</a>
+        <li class="md-toc-item md-toc-level-1">
+          <a class="md-toc-link" href="%e9%80%b1%e4%ba%94.html">週五信息</a>
         </li>
-        <li class="md-toc-item md-toc-level-3">
-          <a class="md-toc-link" href="#3136" data-target-id="3136">伍、為着基督的身體，我們必須天天死，天天背起自己的十字架，憑那靈作祂復活的大能與豐富，模成基督的死—十五31、36：</a>
-        </li>
-        <li class="md-toc-item md-toc-level-3">
-          <a class="md-toc-link" href="#10194515" data-target-id="10194515">陸、我們藉與十字架合一脫離己，結果乃是：我們經歷復活生命的繁茂，我們經歷並享受基督，我們在神聖的生命裏長大，我們藉着變化得以美化，並且我們有基督身體的感覺，而在身體裏、藉着身體並為着身體活着—腓三10，西二19，羅十二4～5、15。</a>
+        <li class="md-toc-item md-toc-level-1">
+          <a class="md-toc-link" href="%e9%80%b1%e5%85%ad.html">週六信息</a>
         </li>
       </ul>
     </nav>
@@ -1408,19 +1493,21 @@ main.md-content details > blockquote > :last-child {
             headings.push(el);
           }
         });
-        var activeId = null;
-        var observer = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              activeId = entry.target.id;
-              tocLinks.forEach(function (l) { l.classList.remove("is-active"); });
-              if (linkById[activeId]) {
-                linkById[activeId].classList.add("is-active");
+        if (headings.length > 0) {
+          var activeId = null;
+          var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                activeId = entry.target.id;
+                tocLinks.forEach(function (l) { l.classList.remove("is-active"); });
+                if (linkById[activeId]) {
+                  linkById[activeId].classList.add("is-active");
+                }
               }
-            }
-          });
-        }, { rootMargin: "-64px 0px -70% 0px", threshold: 0 });
-        headings.forEach(function (h) { observer.observe(h); });
+            });
+          }, { rootMargin: "-64px 0px -70% 0px", threshold: 0 });
+          headings.forEach(function (h) { observer.observe(h); });
+        }
       }
 
       

@@ -841,6 +841,94 @@ main.md-content details > blockquote > p:first-child {
 main.md-content details > blockquote > :last-child {
   margin-bottom: 0;
 }
+
+/* 總覽頁可點擊 H2 標題（綱目、週一～週六）：緊跟箭頭導引 + 整列可點擊 */
+main.md-content h2 > a {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.15em 0.35em;
+  margin: -0.15em -0.35em;
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+main.md-content h2 > a::after {
+  content: "→";
+  display: inline-block;
+  font-size: 0.85em;
+  font-weight: 400;
+  color: var(--color-link);
+  opacity: 0.85;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+main.md-content h2 > a:hover,
+main.md-content h2 > a:focus-visible {
+  color: var(--color-link);
+  background-color: var(--quote-bg);
+  text-decoration: none;
+}
+
+main.md-content h2 > a:hover::after,
+main.md-content h2 > a:focus-visible::after {
+  transform: translateX(4px);
+  opacity: 1;
+}
+
+/* 總覽頁頂部快速導覽按鈕群組（綱目置頂整列 + 週一～週六工整格線） */
+main.md-content nav.quick-nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin: 1.25rem 0 1.75rem;
+}
+
+@media (min-width: 720px) {
+  main.md-content nav.quick-nav {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+main.md-content nav.quick-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.45em 0.5em;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background-color: var(--quote-bg);
+  color: var(--color-text);
+  font-size: 0.9em;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+main.md-content nav.quick-nav a.quick-nav-outline {
+  grid-column: 1 / -1;
+  border-color: var(--quote-border-color);
+  color: var(--color-h2);
+}
+
+main.md-content nav.quick-nav a:hover,
+main.md-content nav.quick-nav a:focus-visible {
+  border-color: var(--color-link);
+  color: var(--color-link);
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+main.md-content nav.quick-nav a:active {
+  transform: translateY(0);
+}
   </style>
 </head>
 <body>
@@ -863,36 +951,36 @@ main.md-content details > blockquote > :last-child {
   </header>
 
   <div id="md-drawer-backdrop" class="md-drawer-backdrop" aria-hidden="true"></div>
-  <aside id="md-drawer" class="md-drawer" aria-label="文章標題目錄" aria-hidden="true">
+  <aside id="md-drawer" class="md-drawer" aria-label="本週目錄" aria-hidden="true">
     <div class="md-drawer-header">
-      <span class="md-drawer-heading">文章目錄</span>
+      <span class="md-drawer-heading">本週目錄</span>
       <button type="button" id="md-drawer-close" class="md-btn" aria-label="關閉目錄">✕</button>
     </div>
     <nav class="md-toc-nav">
       <ul class="md-toc-list">
         <li class="md-toc-item md-toc-level-1">
-          <a class="md-toc-link" href="#heading" data-target-id="heading">第二週</a>
+          <a class="md-toc-link is-active" href="index.html" aria-current="page">經文匯總</a>
         </li>
-        <li class="md-toc-item md-toc-level-2">
-          <a class="md-toc-link" href="#html" data-target-id="html">綱目附經文</a>
+        <li class="md-toc-item md-toc-level-1">
+          <a class="md-toc-link" href="%e7%b6%b1%e7%9b%ae.html">本週綱目</a>
         </li>
-        <li class="md-toc-item md-toc-level-2">
-          <a class="md-toc-link" href="#html-1" data-target-id="html-1">週一</a>
+        <li class="md-toc-item md-toc-level-1">
+          <a class="md-toc-link" href="%e9%80%b1%e4%b8%80.html">週一信息</a>
         </li>
-        <li class="md-toc-item md-toc-level-2">
-          <a class="md-toc-link" href="#html-2" data-target-id="html-2">週二</a>
+        <li class="md-toc-item md-toc-level-1">
+          <a class="md-toc-link" href="%e9%80%b1%e4%ba%8c.html">週二信息</a>
         </li>
-        <li class="md-toc-item md-toc-level-2">
-          <a class="md-toc-link" href="#html-3" data-target-id="html-3">週三</a>
+        <li class="md-toc-item md-toc-level-1">
+          <a class="md-toc-link" href="%e9%80%b1%e4%b8%89.html">週三信息</a>
         </li>
-        <li class="md-toc-item md-toc-level-2">
-          <a class="md-toc-link" href="#html-4" data-target-id="html-4">週四</a>
+        <li class="md-toc-item md-toc-level-1">
+          <a class="md-toc-link" href="%e9%80%b1%e5%9b%9b.html">週四信息</a>
         </li>
-        <li class="md-toc-item md-toc-level-2">
-          <a class="md-toc-link" href="#html-5" data-target-id="html-5">週五</a>
+        <li class="md-toc-item md-toc-level-1">
+          <a class="md-toc-link" href="%e9%80%b1%e4%ba%94.html">週五信息</a>
         </li>
-        <li class="md-toc-item md-toc-level-2">
-          <a class="md-toc-link" href="#html-6" data-target-id="html-6">週六</a>
+        <li class="md-toc-item md-toc-level-1">
+          <a class="md-toc-link" href="%e9%80%b1%e5%85%ad.html">週六信息</a>
         </li>
       </ul>
     </nav>
@@ -901,38 +989,46 @@ main.md-content details > blockquote > :last-child {
   <main id="top" class="md-content">
 <h1 id="heading">第二週</h1>
 <p>主題：<code>雅歌的第二階段—蒙呼召藉與十字架合一脫離己</code></p>
-<h2 id="html"><a href="%E7%B6%B1%E7%9B%AE%E9%99%84%E7%B6%93%E6%96%87.html">綱目附經文</a></h2>
-<h2 id="html-1"><a href="%E9%80%B1%E4%B8%80.html">週一</a></h2>
+<nav class="quick-nav" aria-label="本週快速導覽">
+  <a class="quick-nav-outline" href="綱目.html">綱目</a>
+  <a href="週一.html">週一</a>
+  <a href="週二.html">週二</a>
+  <a href="週三.html">週三</a>
+  <a href="週四.html">週四</a>
+  <a href="週五.html">週五</a>
+  <a href="週六.html">週六</a>
+</nav>
+<h2 id="html"><a href="%E9%80%B1%E4%B8%80.html">週一</a></h2>
 <blockquote>
 <p><strong>歌二14</strong> 我的鴿子阿，你在磐石穴中，在陡巖的隱密處，求你讓我得見你的面貌，得聽你的聲音；因為你的聲音甘甜，你的面貌秀美。</p>
 <p><strong>詩四五1</strong> 我心裏湧出美辭，講說我論到王的作品。我的舌頭是快手的筆。</p>
 </blockquote>
-<h2 id="html-2"><a href="%E9%80%B1%E4%BA%8C.html">週二</a></h2>
+<h2 id="html-1"><a href="%E9%80%B1%E4%BA%8C.html">週二</a></h2>
 <blockquote>
 <p><strong>歌二10</strong> 我良人回應我說，我的佳偶，我的美人，起來，與我同去；</p>
 <p><strong>歌二11</strong> 因為冬天已過，雨水也止住過去了。</p>
 <p><strong>歌二12</strong> 地上百花開放，百鳥鳴叫的時候已經來到；斑鳩的聲音在我們境內也聽見了。</p>
 <p><strong>歌二13</strong> 無花果樹的果子漸漸成熟，葡萄樹開花放香。我的佳偶，我的美人，起來，與我同去。</p>
 </blockquote>
-<h2 id="html-3"><a href="%E9%80%B1%E4%B8%89.html">週三</a></h2>
+<h2 id="html-2"><a href="%E9%80%B1%E4%B8%89.html">週三</a></h2>
 <blockquote>
 <p><strong>歌二8</strong> 聽阿，是我良人的聲音；看哪，他躥山越嶺而來。</p>
 <p><strong>歌二9</strong> 我的良人好像羚羊，或像小牡鹿。他站在我們牆壁後，從窗戶往裏觀看，從窗櫺往裏探視。</p>
 <p><strong>腓三10</strong> 使我認識基督、並祂復活的大能、以及同祂受苦的交通，模成祂的死，</p>
 </blockquote>
-<h2 id="html-4"><a href="%E9%80%B1%E5%9B%9B.html">週四</a></h2>
+<h2 id="html-3"><a href="%E9%80%B1%E5%9B%9B.html">週四</a></h2>
 <blockquote>
 <p><strong>約十一25</strong> 耶穌對她說，我是復活，我是生命；信入我的人，雖然死了，也必復活；</p>
 <p><strong>羅八13</strong> 因為你們若照肉體活著，必要死；但你們若靠著那靈治死身體的行為，必要活著。</p>
 <p><strong>羅八16</strong> 那靈自己同我們的靈見證我們是神的兒女。</p>
 </blockquote>
-<h2 id="html-5"><a href="%E9%80%B1%E4%BA%94.html">週五</a></h2>
+<h2 id="html-4"><a href="%E9%80%B1%E4%BA%94.html">週五</a></h2>
 <blockquote>
 <p><strong>太二六39</strong> 祂就稍往前走，面伏於地，禱告說，我父阿，若是可能，就叫這杯離開我；然而不要照我的意思，只要照你的意思。</p>
 <p><strong>弗四2</strong> 凡事卑微、溫柔、恆忍，在愛裏彼此擔就，</p>
 <p><strong>弗四3</strong> 以和平的聯索，竭力保守那靈的一：</p>
 </blockquote>
-<h2 id="html-6"><a href="%E9%80%B1%E5%85%AD.html">週六</a></h2>
+<h2 id="html-5"><a href="%E9%80%B1%E5%85%AD.html">週六</a></h2>
 <blockquote>
 <p><strong>加六17</strong> 從今以後，人都不要攪擾我，因為我身體上帶著耶穌的烙印。</p>
 <p><strong>出十五25</strong> 摩西呼求耶和華，耶和華指示他一棵樹。他把樹丟在水裏，水就變甜了。耶和華在那裏為他們定了律例、典章，在那裏試驗他們；</p>
@@ -1011,19 +1107,21 @@ main.md-content details > blockquote > :last-child {
             headings.push(el);
           }
         });
-        var activeId = null;
-        var observer = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              activeId = entry.target.id;
-              tocLinks.forEach(function (l) { l.classList.remove("is-active"); });
-              if (linkById[activeId]) {
-                linkById[activeId].classList.add("is-active");
+        if (headings.length > 0) {
+          var activeId = null;
+          var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                activeId = entry.target.id;
+                tocLinks.forEach(function (l) { l.classList.remove("is-active"); });
+                if (linkById[activeId]) {
+                  linkById[activeId].classList.add("is-active");
+                }
               }
-            }
-          });
-        }, { rootMargin: "-64px 0px -70% 0px", threshold: 0 });
-        headings.forEach(function (h) { observer.observe(h); });
+            });
+          }, { rootMargin: "-64px 0px -70% 0px", threshold: 0 });
+          headings.forEach(function (h) { observer.observe(h); });
+        }
       }
 
       
